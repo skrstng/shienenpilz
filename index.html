@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schienenpilz Express – Pilze auf Gleisen</title>
+  <style>
+    /* Grundlegendes Layout */
+    :root {
+      --primary-color: #2c2c2c;
+      --secondary-color: #444;
+      --accent-color: #84623a;
+      --light-bg: #f4f4f4;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--primary-color);
+      background-color: var(--light-bg);
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    /* Header & Navigation */
+    header {
+      background-color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+    }
+    .nav-logo img {
+      height: 50px;
+      width: auto;
+      margin-right: 10px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+    nav li {
+      margin-left: 20px;
+    }
+    nav li a {
+      font-weight: bold;
+      color: var(--secondary-color);
+      transition: color 0.2s ease;
+    }
+    nav li a:hover {
+      color: var(--accent-color);
+    }
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background-image: url('hero.jpg');
+      background-size: cover;
+      /* Zeige mehr von der Bildhöhe, sodass die Gesichter sichtbar werden */
+      background-position: center 30%;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(2px);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background-color: var(--accent-color);
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background-color: #a47b51;
+    }
+    /* Sections */
+    section {
+      padding: 60px 20px;
+    }
+    .section-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--secondary-color);
+      position: relative;
+    }
+    section h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background-color: var(--accent-color);
+    }
+    .mission p,
+    .geschichte p,
+    .produkte p,
+    .kontakt p {
+      margin-bottom: 15px;
+    }
+    /* Timeline style */
+    .timeline {
+      list-style: none;
+      padding-left: 0;
+    }
+    .timeline li {
+      margin-bottom: 20px;
+      padding-left: 20px;
+      border-left: 3px solid var(--accent-color);
+      position: relative;
+    }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+    }
+    /* Team section */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      align-items: start;
+    }
+    .team-member {
+      background-color: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .team-member img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .team-member h3 {
+      font-size: 1.4rem;
+      margin: 15px;
+      color: var(--secondary-color);
+    }
+    .team-member p {
+      margin: 0 15px 15px 15px;
+    }
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: #ccc;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+    }
+    footer .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    footer a {
+      color: #ccc;
+    }
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav li {
+        margin: 10px 0 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo.jpg" alt="Logo Schienenpilz Express">
+        <span><strong>Schienenpilz&nbsp;Express</strong></span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#geschichte">Geschichte</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#produkte">Produkte</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Pilze auf Gleisen</h1>
+      <p>Frisch, lokal und außergewöhnlich – unterwegs auf stillgelegten Bahnstrecken rund um Braunschweig.</p>
+      <a href="#mission" class="btn">Mehr erfahren</a>
+    </div>
+  </section>
+
+  <section id="mission" class="mission">
+    <div class="section-container">
+      <h2>Unsere Mission</h2>
+      <p>Schienenpilz Express entstand aus dem Wunsch, frische Pilze auf ungewöhnliche und umweltfreundliche Weise zu transportieren. Wir nutzen stillgelegte Gleise in der Region Braunschweig, um die Natur zurück auf die Schiene zu bringen. Mit einem umgebauten Motorrad fahren wir über historische Strecken, beladen mit Bierkisten voller Pilze, die bei der Ankunft noch wachsen.</p>
+      <p>Unsere Mission ist es, regionale Ressourcen zu nutzen, die Umwelt zu schonen und unseren Kunden ein einzigartiges Erlebnis zu bieten. Wir kombinieren handwerkliche Pilzzucht, nachhaltige Logistik und eine Portion Abenteuerlust zu einem Service, der ebenso solide wie charmant ist.</p>
+    </div>
+  </section>
+
+  <section id="geschichte" class="geschichte" style="background-color: #fff;">
+    <div class="section-container">
+      <h2>Die Geschichte</h2>
+      <p>Die Idee für Schienenpilz Express wurde auf einer Radtour entlang einer stillgelegten Strecke geboren. Zwei Freunde aus dem Braunschweiger Umland – <strong>Tobi</strong> (der Fahrer mit dem runden Gesicht) und <strong>Svante</strong> (der Pilzliebhaber mit langen Haaren) – teilten die Begeisterung für Pilze, Technik und das Landleben. Nach der Entdeckung der verlassenen Gleise kombinierten sie ihre Talente: Tobi baute ein altes Motorrad für den Schienenbetrieb um, Svante tüftelte an Pilzkulturen in wiederverwendbaren Bierkisten.</p>
+      <p>Gemeinsam entwarfen sie ihre markanten 3D‑gedruckten Fliegerbrillen, die seitdem zum Erkennungszeichen des Unternehmens gehören. Im Frühjahr 2024 starteten die ersten Testfahrten mit Austernseitlingen. Schon bald darauf belieferten sie Restaurants, Hofläden und Nachbarn in der Region. 2025 wuchs die Idee zu einem kleinen Unternehmen heran, das traditionelles Handwerk, moderne Technik und viel Herzblut verbindet.</p>
+      <ul class="timeline">
+        <li><strong>Frühjahr 2024:</strong> Umbau des Motorrads und erste Fahrten auf den Gleisen.</li>
+        <li><strong>Sommer 2024:</strong> Lieferung der ersten Bierkisten voller Austernseitlinge an befreundete Gastronomen.</li>
+        <li><strong>Herbst 2024:</strong> Erprobung weiterer Pilzsorten und Aufbau eines kleinen Netzwerks in der Region.</li>
+        <li><strong>2025:</strong> Offizielle Gründung von Schienenpilz Express als Unternehmen und Erweiterung des Liefergebiets rund um Braunschweig.</li>
+      </ul>
+      <p>Heute sind wir stolz darauf, ein fester Bestandteil der lokalen Wirtschaft zu sein. Unsere Fahrten auf den alten Schienen erinnern daran, dass selbst vergessene Wege neue Geschichten erzählen können.</p>
+    </div>
+  </section>
+
+  <section id="team" class="team-section">
+    <div class="section-container">
+      <h2>Unser Team</h2>
+      <div class="team">
+        <div class="team-member">
+          <img src="team2.jpg" alt="Tobi – Fahrer">
+          <h3>Tobi – Fahrer &amp; Tüftler</h3>
+          <p>Tobi hat ein Händchen für Maschinen. Er hat das Motorrad zum Schienenfahrzeug umgebaut und hält das Gefährt auch auf unebenen Strecken sicher auf Kurs. Mit seiner eigenwilligen 3D‑Brille am Steuer behält er stets den Überblick und sorgt dafür, dass unsere Lieferung pünktlich ankommt.</p>
+        </div>
+        <div class="team-member">
+          <img src="team1.jpg" alt="Svante – Pilzexperte">
+          <h3>Svante – Pilzexperte &amp; Qualitätskontrolle</h3>
+          <p>Svante ist der Herr der Pilze. Er züchtet Austernseitlinge, Shiitake und Kräuterseitlinge in wiederverwendbaren Bierkisten und prüft während der Fahrten den Zustand der Pilze. Sein Fachwissen sorgt dafür, dass nur beste Ware bei unseren Kunden landet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="produkte" class="produkte" style="background-color: #fff;">
+    <div class="section-container">
+      <h2>Unsere Produkte</h2>
+      <p>Unsere Kernidee ist einfach: Pilze werden in Bierkisten kultiviert und gelangen auf dem Höhepunkt ihrer Frische zu Ihnen. Jede Kiste enthält ein Substrat aus Stroh und Holzspänen, beimpft mit dem Myzel ausgewählter Pilzsorten. Während der Fahrt entwickeln sich die Fruchtkörper weiter, sodass Sie entweder erntebereite Pilze oder eine Kiste zum Weiterwachsen erhalten können.</p>
+      <p>Wir bieten unter anderem folgende Sorten an:</p>
+      <ul>
+        <li><strong>Austernseitlinge:</strong> Mild im Geschmack und vielseitig in der Küche.</li>
+        <li><strong>Shiitake:</strong> Würziges Aroma, ideal für asiatische Gerichte.</li>
+        <li><strong>Kräuterseitlinge:</strong> Festes Fleisch, perfekt zum Anbraten.</li>
+      </ul>
+      <p>Alle Kisten sind mehrfach verwendbar. Leere Kisten nehmen wir bei der nächsten Lieferung gerne zurück und bereiten sie für eine neue Pilzkultur auf.</p>
+    </div>
+  </section>
+
+  <section id="kontakt" class="kontakt">
+    <div class="section-container">
+      <h2>Kontakt</h2>
+      <p>Sie möchten Pilzkisten bestellen, mehr über unser Konzept erfahren oder einen Besuch vereinbaren? Wir freuen uns auf Ihre Nachricht. Melden Sie sich gerne per E‑Mail oder Telefon.</p>
+      <p><strong>Schienenpilz Express GmbH</strong><br>
+         Hinterhofstraße 12<br>
+         38100 Braunschweig<br>
+         Deutschland</p>
+      <p>E‑Mail: <a href="mailto:kontakt@schienenpilz.de">kontakt@schienenpilz.de</a><br>
+         Telefon: <a href="tel:+49531123456">0531&nbsp;123456</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2025 Schienenpilz Express&nbsp;GmbH · Braunschweig. Alle Rechte vorbehalten.</p>
+      <p>Diese Website ist Teil eines fiktiven Projekts und dient zur Illustration.</p>
+    </div>
+  </footer>
+</body>
+</html>
